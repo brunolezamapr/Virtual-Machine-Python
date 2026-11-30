@@ -7,7 +7,7 @@ class NumberNode:
     def __repr__(self):
         return f"Numero: {self.value}"
     
-class Varnode:  
+class VarNode:  
     def __init__(self,name):
         self.name = name
 
