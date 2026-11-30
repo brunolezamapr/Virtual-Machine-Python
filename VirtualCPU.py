@@ -33,7 +33,7 @@ class OpCode(IntEnum):
   RET = 0x0F  # RET
   STORE_LOCAL = 0x10  # STORE_LOCAL index
   LOAD_LOCAL = 0x11  # LOAD_LOCAL index
-
+  PRINT = 0x12
   # Control
   HALT = 0xFF
 
@@ -78,6 +78,7 @@ class VirtualCPU:
         OpCode.STORE_LOCAL: self.op_store_local,
         OpCode.LOAD_LOCAL: self.op_load_local,
         OpCode.HALT: self.op_halt,
+        OpCode.PRINT: self.op_print
     }
 
   @property
@@ -205,6 +206,10 @@ class VirtualCPU:
   # --- Control ---
   def op_halt(self):
     self.running = False
+
+  def op(self):
+    val = self.stack.pop()
+    print(val)
 
   # --- Ciclo Fetch-Decode-Execute ---
   def step(self):
